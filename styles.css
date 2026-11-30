@@ -46,7 +46,7 @@ h1, h2, h3 {
   margin-right: 24px;
 }
 
-.nav a:hover {
+.nav a: hover {
   color: #f2a541;
 }
 
@@ -145,19 +145,54 @@ button {
   padding: 12px 24px;
   cursor: pointer;
 }
-button:hover {
+button: hover {
   background: #14263f;
 }
 #form-status {
   font-weight: bold;
 }
 
+.card[hidden] {
+  display: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  color: #1f3a5f;
+  background: white;
+  border: 2px solid #1f3a5f;
+}
+.filter-btn:hover {
+  background: #e6ebf3;
+}
+
+.filter-btn[aria-pressed="true"] {
+  color: white;
+  background: #1f3a5f;
+}
+.filter-btn[aria-pressed="true"]:hover {
+  background: #14263f;
+}
+
+#filter-status {
+  margin-bottom: 0;
+}
+
 @media (min-width: 768px) {
   .cards {
     flex-direction: row;
+    flex-wrap: wrap;
   }
   .card {
     flex: 1;
+  }
+  .filter-card {
+    flex: 1 1 100%;
   }
   #header {
     padding: 24px 48px;
