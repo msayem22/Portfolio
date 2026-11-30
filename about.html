@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About - My Portfolio</title>
 <link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -65,50 +66,5 @@
 <footer>
 <p>Made by Mohammed Sayem, 2026</p>
 </footer>
-<script>
-const form = document.getElementById("contact-form");
-const status = document.getElementById("form-status");
-
-const labels = {
-  name: "your full name",
-  email: "your email address",
-  topic: "a topic",
-  message: "a message"
-};
-
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
-  let firstBad = null;
-
-  const fields = form.querySelectorAll("input, select, textarea");
-
-  fields.forEach(function (field) {
-    const errorBox = document.getElementById(field.id + "-error");
-    let message = "";
-
-    if (field.value.trim() === "") {
-      message = "Please enter " + labels[field.id] + ".";
-    } else if (field.type === "email" && !field.value.includes("@")) {
-      message = "Please enter a real email address, like name@example.com.";
-    }
-
-    errorBox.textContent = message;
-    errorBox.hidden = (message === "");
-    field.setAttribute("aria-invalid", message !== "");
-
-    if (message !== "" && firstBad === null) {
-      firstBad = field;
-    }
-  });
-
-  if (firstBad) {
-    status.textContent = "Please fix the errors above.";
-    firstBad.focus();
-  } else {
-    status.textContent = "Thanks! Your message was sent.";
-    form.reset();
-  }
-});
-</script>
 </body>
 </html>
