@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects - My Portfolio</title>
 <link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -20,14 +21,23 @@
 </header>
 <main id="main">
 <div class="cards">
-<section class="card">
+<section class="card filter-card" aria-labelledby="filter-heading">
+<h2 id="filter-heading">Filter projects</h2>
+<div class="filters" role="group" aria-label="Filter projects by type">
+<button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+<button type="button" class="filter-btn" data-filter="school" aria-pressed="false">School</button>
+<button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Personal</button>
+</div>
+<p id="filter-status" role="status">Showing all project groups.</p>
+</section>
+<section class="card" data-category="school">
 <h2>School Projects</h2>
 <h3>Project 1</h3>
 <p>What I made and what I learned.</p>
 <h3>Project 2</h3>
 <p>What I made and what I learned.</p>
 </section>
-<section class="card">
+<section class="card" data-category="personal">
 <h2>Personal Projects</h2>
 <h3>Project 3</h3>
 <p>Something I made for fun.</p>
