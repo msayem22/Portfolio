@@ -3,17 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects - Mohammed Sayem's Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<title>Projects - My Portfolio</title>
 <link rel="stylesheet" href="styles.css">
 <script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-
-<header>
+<header id="header">
 <h1>My Projects</h1>
-<nav>
+<nav class="nav" aria-label="Main">
 <ul>
 <li><a href="index.html">Home</a></li>
 <li><a href="projects.html" aria-current="page">Projects</a></li>
@@ -21,36 +19,31 @@
 </ul>
 </nav>
 </header>
-
 <main id="main">
 <div class="cards">
-<section class="card filter-card">
-<h2>Filter projects</h2>
-<div class="filters">
+<section class="card filter-card" aria-labelledby="filter-heading">
+<h2 id="filter-heading">Filter projects</h2>
+<div class="filters" role="group" aria-label="Filter projects by type">
 <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
 <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">School</button>
 <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Personal</button>
 </div>
-<p id="filter-message" role="status">Showing all projects.</p>
+<p id="filter-status" role="status">Showing all project groups.</p>
 </section>
-
-<section class="card" data-type="school">
+<section class="card" data-category="school">
 <h2>School Projects</h2>
 <h3>Portfolio Website</h3>
 <p>I built this three-page site for my capstone course using HTML, CSS, and JavaScript. I learned how to structure a website, style it for different screen sizes, and publish it online with GitHub Pages.</p>
-<p><a href="https://github.com/msayem22/Portfolio">See the code on GitHub</a></p>
 <h3>Wireframe Planning</h3>
 <p>Before writing code, I sketched a wireframe to plan the layout of my pages. I learned that planning the structure first makes the coding much easier.</p>
 </section>
-
-<section class="card" data-type="personal">
+<section class="card" data-category="personal">
 <h2>Personal Projects</h2>
 <h3>Project Filter and Contact Form</h3>
 <p>I added a filter that shows or hides projects by type, and a form that checks what visitors enter. I learned the basics of using JavaScript to change a page without reloading it.</p>
 </section>
 </div>
 </main>
-
 <footer>
 <p>Made by Mohammed Sayem, 2026</p>
 </footer>
