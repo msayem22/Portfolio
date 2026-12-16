@@ -11,46 +11,46 @@ h1, h2, h3 {
   color: #1f3a5f;
 }
 
+a {
+  color: #0b5cad;
+}
+
 .skip-link {
   position: absolute;
+  top: 0;
   left: -999px;
   background: white;
-  color: #1f3a5f;
   padding: 8px 16px;
 }
 .skip-link:focus {
   left: 0;
 }
 
-#header {
+header {
   background: #1f3a5f;
   padding: 24px 16px;
 }
-
-#header h1 {
+header h1 {
   color: white;
   margin: 0 0 16px 0;
 }
 
-.nav ul {
+nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
+  gap: 24px;
 }
-
-.nav a {
+nav a {
   color: white;
   text-decoration: none;
-  margin-right: 24px;
 }
-
-.nav a: hover {
+nav a:hover {
   color: #f2a541;
 }
-
-.nav a[aria-current="page"] {
+nav a[aria-current="page"] {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
@@ -74,10 +74,6 @@ main {
   border-top: 4px solid #f2a541;
 }
 
-.card a {
-  color: #0b5cad;
-}
-
 footer {
   background: #1f3a5f;
   color: white;
@@ -89,21 +85,10 @@ footer {
   outline: 3px solid #1f3a5f;
   outline-offset: 2px;
 }
-#header :focus-visible,
-footer :focus-visible {
+header :focus-visible {
   outline-color: white;
 }
 
-fieldset {
-  border: 1px solid #5b6675;
-  border-radius: 8px;
-  margin: 0 0 24px 0;
-  padding: 16px;
-}
-legend {
-  font-weight: bold;
-  color: #1f3a5f;
-}
 label {
   display: block;
   margin-top: 16px;
@@ -124,6 +109,10 @@ select[aria-invalid="true"],
 textarea[aria-invalid="true"] {
   border-color: #b00020;
 }
+
+.hint {
+  color: #4a5563;
+}
 .error {
   color: #b00020;
   font-weight: bold;
@@ -132,9 +121,7 @@ textarea[aria-invalid="true"] {
 .error::before {
   content: "Error: ";
 }
-.hint {
-  color: #4a5563;
-}
+
 button {
   font: inherit;
   font-weight: bold;
@@ -145,15 +132,14 @@ button {
   padding: 12px 24px;
   cursor: pointer;
 }
-button: hover {
+form button {
+  margin-top: 24px;
+}
+form button:hover {
   background: #14263f;
 }
-#form-status {
+#form-message {
   font-weight: bold;
-}
-
-.card[hidden] {
-  display: none;
 }
 
 .filters {
@@ -161,7 +147,6 @@ button: hover {
   flex-wrap: wrap;
   gap: 8px;
 }
-
 .filter-btn {
   color: #1f3a5f;
   background: white;
@@ -170,20 +155,18 @@ button: hover {
 .filter-btn:hover {
   background: #e6ebf3;
 }
-
 .filter-btn[aria-pressed="true"] {
   color: white;
   background: #1f3a5f;
 }
-.filter-btn[aria-pressed="true"]:hover {
-  background: #14263f;
-}
-
-#filter-status {
+#filter-message {
   margin-bottom: 0;
 }
 
 @media (min-width: 768px) {
+  header {
+    padding: 24px 48px;
+  }
   .cards {
     flex-direction: row;
     flex-wrap: wrap;
@@ -194,14 +177,17 @@ button: hover {
   .filter-card {
     flex: 1 1 100%;
   }
-  #header {
-    padding: 24px 48px;
-  }
 }
 
 @media (min-width: 1200px) {
-  #header h1 {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header h1 {
     font-size: 40px;
+    margin: 0;
   }
   main {
     max-width: 1100px;
