@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About - My Portfolio</title>
+<title>About - Mohammed Sayem's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header id="header">
+
+<header>
 <h1>About Me</h1>
-<nav class="nav" aria-label="Main">
+<nav>
 <ul>
 <li><a href="index.html">Home</a></li>
 <li><a href="projects.html">Projects</a></li>
@@ -19,50 +21,52 @@
 </ul>
 </nav>
 </header>
+
 <main id="main">
 <div class="cards">
 <section class="card">
 <h2>Who I Am</h2>
 <p>I'm studying Information Technology with a concentration in Cybersecurity. So far I've been learning the basics of coding, including HTML, CSS, and JavaScript, and this website is my first big project. Outside of college, I like going for walks and hanging out with friends.</p>
 </section>
+
 <section class="card">
 <h2>Contact</h2>
 <h3>Email</h3>
 <p><a href="mailto:msayem@my.campus.edu">msayem@my.campus.edu</a></p>
 <h3>GitHub</h3>
 <p><a href="https://github.com/msayem22">github.com/msayem22</a></p>
+
 <h3>Send me a message</h3>
 <p class="hint">All fields are required.</p>
 <form id="contact-form" novalidate>
-<fieldset>
-<legend>Your details</legend>
 <label for="name">Full name</label>
-<input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+<input type="text" id="name" autocomplete="name" aria-describedby="name-error">
 <p class="error" id="name-error" hidden></p>
+
 <label for="email">Email address</label>
-<input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+<input type="email" id="email" autocomplete="email" aria-describedby="email-error">
 <p class="error" id="email-error" hidden></p>
-</fieldset>
-<fieldset>
-<legend>Your message</legend>
+
 <label for="topic">Topic</label>
-<select id="topic" name="topic" required aria-describedby="topic-error">
+<select id="topic" aria-describedby="topic-error">
 <option value="">Select a topic</option>
 <option value="project">Project inquiry</option>
 <option value="feedback">Feedback</option>
 <option value="other">Other</option>
 </select>
 <p class="error" id="topic-error" hidden></p>
+
 <label for="message">Message</label>
-<textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+<textarea id="message" rows="5" aria-describedby="message-error"></textarea>
 <p class="error" id="message-error" hidden></p>
-</fieldset>
+
 <button type="submit">Send message</button>
-<p id="form-status" role="status"></p>
+<p id="form-message" role="status"></p>
 </form>
 </section>
 </div>
 </main>
+
 <footer>
 <p>Made by Mohammed Sayem, 2026</p>
 </footer>
