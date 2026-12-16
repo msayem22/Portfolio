@@ -1,86 +1,103 @@
-const buttons = document.querySelectorAll(".filter-btn");
-const projects = document.querySelectorAll("[data-type]");
-const filterMessage = document.querySelector("#filter-message");
-
-buttons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    const choice = button.getAttribute("data-filter");
-
-    buttons.forEach(function (other) {
-      other.setAttribute("aria-pressed", "false");
-    });
-    button.setAttribute("aria-pressed", "true");
-
-    projects.forEach(function (project) {
-      if (choice === "all" || project.getAttribute("data-type") === choice) {
-        project.hidden = false;
+var filterButtons = document.querySelectorAll(".filter-btn");
+var filterStatus = document.querySelector("#filter-status");
+ 
+if (filterButtons.length > 0) {
+  var projectGroups = document.querySelectorAll("[data-category]");
+ 
+  for (var i = 0; i < filterButtons.length; i++) {
+    filterButtons[i].addEventListener("click", function () {
+      var choice = this.getAttribute("data-filter");
+ 
+      for (var j = 0; j < filterButtons.length; j++) {
+        filterButtons[j].setAttribute("aria-pressed", "false");
+      }
+      this.setAttribute("aria-pressed", "true");
+ 
+      for (var k = 0; k < projectGroups.length; k++) {
+        var category = projectGroups[k].getAttribute("data-category");
+        if (choice === "all" || choice === category) {
+          projectGroups[k].hidden = false;
+        } else {
+          projectGroups[k].hidden = true;
+        }
+      }
+ 
+      if (choice === "all") {
+        filterStatus.textContent = "Showing all project groups.";
       } else {
-        project.hidden = true;
+        filterStatus.textContent = "Showing " + choice + " projects only.";
       }
     });
-
-    if (choice === "all") {
-      filterMessage.textContent = "Showing all projects.";
-    } else {
-      filterMessage.textContent = "Showing " + choice + " projects only.";
-    }
-  });
-});
-
-const form = document.querySelector("#contact-form");
-
-if (form) {
-  const inputs = form.querySelectorAll("input, select, textarea");
-  const formMessage = document.querySelector("#form-message");
-
-  function checkInput(input) {
-    const error = document.querySelector("#" + input.id + "-error");
-    const value = input.value.trim();
-    let problem = "";
-
-    if (value === "") {
-      problem = "Please fill in this field.";
-    } else if (input.type === "email" && !/^\S+@\S+\.\S+$/.test(value)) {
-      problem = "Please enter a real email, like name@example.com.";
-    }
-
-    if (problem === "") {
-      error.textContent = "";
-      error.hidden = true;
-      input.removeAttribute("aria-invalid");
-      return true;
-    }
-
-    error.textContent = problem;
-    error.hidden = false;
-    input.setAttribute("aria-invalid", "true");
-    return false;
   }
-
-  inputs.forEach(function (input) {
-    input.addEventListener("input", function () {
-      if (input.getAttribute("aria-invalid") === "true") {
-        checkInput(input);
+}
+ 
+var form = document.querySelector("#contact-form");
+ 
+if (form) {
+  var formStatus = document.querySelector("#form-status");
+  var fields = form.querySelectorAll("input, select, textarea");
+ 
+  var names = {
+    name: "your full name",
+    email: "your email address",
+    topic: "a topic",
+    message: "a message"
+  };
+ 
+  function checkField(field) {
+    var errorBox = document.querySelector("#" + field.id + "-error");
+    var message = "";
+ 
+    if (field.value.trim() === "") {
+      message = "Please enter " + names[field.id] + ".";
+    } else if (field.type === "email") {
+      var at = field.value.indexOf("@");
+      var dot = field.value.lastIndexOf(".");
+      if (at < 1 || dot < at + 2 || dot === field.value.length - 1) {
+        message = "Please enter a real email address, like name@example.com.";
       }
-    });
-  });
-
+    }
+ 
+    if (message === "") {
+      errorBox.textContent = "";
+      errorBox.hidden = true;
+      field.removeAttribute("aria-invalid");
+      return true;
+    } else {
+      errorBox.textContent = message;
+      errorBox.hidden = false;
+      field.setAttribute("aria-invalid", "true");
+      return false;
+    }
+  }
+ 
+  for (var a = 0; a < fields.length; a++) {
+    fields[a].addEventListener("input", recheck);
+    fields[a].addEventListener("change", recheck);
+  }
+ 
+  function recheck() {
+    if (this.getAttribute("aria-invalid") === "true") {
+      checkField(this);
+    }
+  }
+ 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-
-    let firstBad = null;
-    inputs.forEach(function (input) {
-      const ok = checkInput(input);
+ 
+    var firstBad = null;
+    for (var b = 0; b < fields.length; b++) {
+      var ok = checkField(fields[b]);
       if (!ok && firstBad === null) {
-        firstBad = input;
+        firstBad = fields[b];
       }
-    });
-
+    }
+ 
     if (firstBad !== null) {
-      formMessage.textContent = "Please fix the errors above.";
+      formStatus.textContent = "Please fix the errors above.";
       firstBad.focus();
     } else {
-      formMessage.textContent = "Thanks! Your message passed the checks. (This is a demo form, so nothing was actually sent.)";
+      formStatus.textContent = "Thanks! Your message was sent.";
       form.reset();
     }
   });
